@@ -151,16 +151,43 @@
 
     .vsl-player {
       position: relative;
-      background: radial-gradient(circle at 50% 15%, rgba(216,185,131,.18), transparent 38%), rgba(0,0,0,.44);
+      min-height: 320px;
+      background: radial-gradient(circle at 50% 15%, rgba(216,185,131,.18), transparent 38%), rgba(0,0,0,.72);
     }
-    .vsl-video {
+    .youtube-frame {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 320px;
-      object-fit: cover;
-      display: block;
       background: #050505;
     }
+    .youtube-frame iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+    .vsl-audio-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.58);
+      backdrop-filter: blur(16px);
+      color: #F7F0E6;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 18px 50px rgba(0,0,0,.34);
+      cursor: pointer;
+    }
+    .vsl-audio-overlay.is-hidden { display: none; }
     .vsl-red-track {
       position: absolute;
       left: 0;
@@ -189,7 +216,8 @@
     }
     @media (max-width: 640px) {
       .vsl-red-track { height: 6px; }
-      .vsl-video { min-height: 220px; }
+      .vsl-player { min-height: 220px; }
+      .vsl-audio-overlay { bottom: 16px; font-size: 12px; }
     }
   </style>
 </head>
@@ -272,16 +300,12 @@
             <p id="resultText" class="text-white/70 leading-relaxed text-base md:text-lg"></p>
           </div>
 
-          <div class="rounded-[1.6rem] overflow-hidden border border-white/10 mb-7 vsl-player">
-            <video id="vslVideo" class="vsl-video hidden" controls playsinline preload="metadata"></video>
-            <div id="vslPlaceholder" class="aspect-video min-h-[260px] flex flex-col items-center justify-center text-center px-6">
-              <div class="w-16 h-16 rounded-full bg-[#D8B983]/15 border border-[#D8B983]/30 flex items-center justify-center mb-5">
-                <iconify-icon icon="lucide:play" class="text-[32px] text-[#D8B983]"></iconify-icon>
-              </div>
-              <p class="text-xs tracking-[.28em] uppercase text-white/45 mb-3">VSL</p>
-              <h3 class="text-2xl md:text-4xl font-black tracking-[-.045em] text-[#F7F0E6]">Seu sorriso está valorizando ou apagando sua imagem?</h3>
-              <p class="text-white/50 max-w-xl mt-4 text-sm md:text-base">Suba o vídeo em <strong>video/vsl.mp4</strong> ou altere a variável <strong>VSL_VIDEO_URL</strong> no código.</p>
-            </div>
+          <div class="rounded-[1.6rem] overflow-hidden border border-white/10 mb-7 vsl-player aspect-video">
+            <div id="youtubeVsl" class="youtube-frame"></div>
+            <button id="vslAudioOverlay" class="vsl-audio-overlay" type="button">
+              <iconify-icon icon="lucide:volume-2" class="text-[18px]"></iconify-icon>
+              Tocar com áudio
+            </button>
             <div class="vsl-red-track" aria-hidden="true">
               <div id="vslProgressBar" class="vsl-red-bar"></div>
             </div>
@@ -308,14 +332,15 @@
     const WHATSAPP_NUMBER = "5545999791423";
     const GENERIC_WHATSAPP_MESSAGE = "Olá, quero agendar uma Avaliação Sorriso & Rosto com a Dra. Rosângela.";
 
-    // Quando subir a pasta do vídeo no GitHub, deixe o arquivo como: video/vsl.mp4
-    // Ou troque abaixo para o caminho correto.
-    const VSL_VIDEO_URL = "video/vsl.mp4";
+    const YOUTUBE_VIDEO_ID = "O4grhMjEM3I";
     const VSL_PROGRESS_DURATION_SECONDS = 420;
     const VSL_PROGRESS_EASING = 4.8;
 
     let quizStarted = false;
     let vslProgressTimer = null;
+    let ytPlayer = null;
+    let youtubeApiRequested = false;
+    let pendingYoutubeStart = false;
 
     const questions = [
       {
@@ -538,38 +563,91 @@
       }, 180);
     }
 
-    function setupVslProgress() {
+    function loadYoutubeApi() {
+      if (window.YT && window.YT.Player) return;
+      if (youtubeApiRequested) return;
+      youtubeApiRequested = true;
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      if (pendingYoutubeStart) setupYoutubeVsl();
+    };
+
+    function setupYoutubeVsl() {
       clearInterval(vslProgressTimer);
-      const video = el('vslVideo');
-      const placeholder = el('vslPlaceholder');
       setVslProgress(0);
+      pendingYoutubeStart = true;
 
-      if (VSL_VIDEO_URL && video) {
-        video.src = VSL_VIDEO_URL;
-        video.classList.remove('hidden');
-        if (placeholder) placeholder.classList.add('hidden');
-
-        const updateFromVideo = () => {
-          if (!video.duration || Number.isNaN(video.duration)) return;
-          setVslProgress(video.currentTime / video.duration);
-        };
-
-        video.addEventListener('loadedmetadata', updateFromVideo, { once: true });
-        video.addEventListener('timeupdate', updateFromVideo);
-        video.addEventListener('ended', () => setVslProgress(1));
-        video.addEventListener('error', () => {
-          video.classList.add('hidden');
-          if (placeholder) placeholder.classList.remove('hidden');
-          startSimulatedVslProgress();
-        }, { once: true });
-        video.addEventListener('play', () => {
-          window.trackQuizEvent?.('vsl_played', { quiz_name: 'avaliacao_sorriso_rosto' });
-        }, { once: true });
+      if (!(window.YT && window.YT.Player)) {
+        loadYoutubeApi();
+        startSimulatedVslProgress();
         return;
       }
 
-      if (placeholder) placeholder.classList.remove('hidden');
-      startSimulatedVslProgress();
+      pendingYoutubeStart = false;
+      clearInterval(vslProgressTimer);
+
+      if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      ytPlayer = new YT.Player('youtubeVsl', {
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          rel: 0,
+          playsinline: 1,
+          fs: 0,
+          disablekb: 1,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          enablejsapi: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function(event) {
+            try {
+              event.target.mute();
+              event.target.playVideo();
+              window.trackQuizEvent?.('vsl_autoplay_started', { quiz_name: 'avaliacao_sorriso_rosto' });
+            } catch (e) {}
+            startYoutubeProgress();
+          },
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              el('vslAudioOverlay')?.classList.remove('is-hidden');
+              startYoutubeProgress();
+              window.trackQuizEvent?.('vsl_played', { quiz_name: 'avaliacao_sorriso_rosto' });
+            }
+            if (event.data === YT.PlayerState.ENDED) {
+              setVslProgress(1);
+              clearInterval(vslProgressTimer);
+            }
+          }
+        }
+      });
+    }
+
+    function startYoutubeProgress() {
+      clearInterval(vslProgressTimer);
+      vslProgressTimer = setInterval(() => {
+        try {
+          const duration = ytPlayer?.getDuration?.() || 0;
+          const currentTime = ytPlayer?.getCurrentTime?.() || 0;
+          if (duration > 0) {
+            setVslProgress(currentTime / duration);
+          } else {
+            startSimulatedVslProgress();
+          }
+        } catch (e) {
+          startSimulatedVslProgress();
+        }
+      }, 250);
     }
 
     function showResult() {
@@ -592,7 +670,7 @@
         top_result: result.title
       });
 
-      setupVslProgress();
+      setupYoutubeVsl();
 
       const dor = answers[1]?.answer || 'meu sorriso';
       const desejo = answers[6]?.answer || 'entender meu caso';
@@ -617,6 +695,10 @@
       window.trackQuizEvent?.('quiz_restarted', { quiz_name: 'avaliacao_sorriso_rosto' });
       clearInterval(vslProgressTimer);
       setVslProgress(0);
+      if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
       current = 0;
       answers.length = 0;
       quizStarted = false;
@@ -626,6 +708,15 @@
       el('quizScreen').classList.remove('hidden');
       renderQuestion();
     };
+
+    el('vslAudioOverlay').addEventListener('click', () => {
+      try {
+        ytPlayer?.unMute?.();
+        ytPlayer?.playVideo?.();
+      } catch (e) {}
+      el('vslAudioOverlay')?.classList.add('is-hidden');
+      window.trackQuizEvent?.('vsl_audio_enabled', { quiz_name: 'avaliacao_sorriso_rosto' });
+    });
 
     function setGenericWhatsappLink() {
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(GENERIC_WHATSAPP_MESSAGE)}`;
@@ -653,6 +744,7 @@
     });
 
     setGenericWhatsappLink();
+    loadYoutubeApi();
     window.trackQuizEvent?.('quiz_page_view', { quiz_name: 'avaliacao_sorriso_rosto' });
     renderQuestion();
   </script>
