@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação Sorriso & Rosto | Dra. Rosângela</title>
+  <meta name="description" content="Avaliação Sorriso & Rosto: descubra se seu sorriso está valorizando ou apagando sua imagem." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+
+  <script>
+    window.__ROSANGELA_TRACKING__ = {
+      META_PIXEL_ID: "REPLACE_WITH_META_PIXEL_ID",
+      GA4_MEASUREMENT_ID: "REPLACE_WITH_GA4_ID"
+    };
+
+    (function setupTracking() {
+      const cfg = window.__ROSANGELA_TRACKING__ || {};
+      const validMeta = cfg.META_PIXEL_ID && !cfg.META_PIXEL_ID.includes("REPLACE_WITH");
+      const validGA4 = cfg.GA4_MEASUREMENT_ID && !cfg.GA4_MEASUREMENT_ID.includes("REPLACE_WITH");
+      window.dataLayer = window.dataLayer || [];
+
+      if (validMeta) {
+        !function(f,b,e,v,n,t,s){
+          if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+          t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+        }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', cfg.META_PIXEL_ID);
+        fbq('track', 'PageView');
+      }
+
+      if (validGA4) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${cfg.GA4_MEASUREMENT_ID}`;
+        document.head.appendChild(s);
+        window.gtag = function(){ dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', cfg.GA4_MEASUREMENT_ID);
+      }
+
+      window.trackQuizEvent = function(eventName, params = {}) {
+        window.dataLayer.push({ event: eventName, ...params });
+        if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, params);
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
+      };
+
+      window.trackQuizLead = function(params = {}) {
+        window.dataLayer.push({ event: 'lead', ...params });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', params);
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', params);
+      };
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #03020A;
+      --pearl: #F7F0E6;
+      --champagne: #D8B983;
+      --nude: #B88972;
+      --emerald: #143D35;
+      --line: rgba(255,255,255,.12);
+    }
+
+    * { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: white;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -30;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(216,185,131,.25), transparent 34%),
+        radial-gradient(circle at 82% 20%, rgba(20,61,53,.55), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(184,137,114,.18), transparent 40%),
+        #03020A;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      opacity: .24;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 82%);
+    }
+    .aura {
+      position: fixed;
+      width: 44vw;
+      height: 44vw;
+      border-radius: 999px;
+      filter: blur(120px);
+      opacity: .38;
+      pointer-events: none;
+      z-index: -10;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .aura-one { left: -12vw; top: 12vh; background: var(--champagne); }
+    .aura-two { right: -10vw; bottom: -10vh; background: var(--emerald); animation-delay: -5s; }
+    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(32px,-22px,0) scale(1.08); } }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.045));
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 90px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(22px);
+    }
+    .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(216,185,131,.7), transparent); }
+    .option-card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.11);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.085);
+      border-color: rgba(216,185,131,.55);
+      box-shadow: 0 16px 44px rgba(0,0,0,.24);
+    }
+    .option-card.is-selected {
+      background: linear-gradient(135deg, rgba(216,185,131,.22), rgba(20,61,53,.24));
+      border-color: rgba(216,185,131,.85);
+      box-shadow: 0 18px 60px rgba(216,185,131,.12), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .btn-main {
+      background: linear-gradient(135deg, #F7F0E6, #D8B983);
+      color: #17120B;
+      box-shadow: 0 18px 50px rgba(216,185,131,.22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 24px 70px rgba(216,185,131,.32); }
+    .reveal { animation: rise .55s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .vsl-player {
+      position: relative;
+      background: radial-gradient(circle at 50% 15%, rgba(216,185,131,.18), transparent 38%), rgba(0,0,0,.44);
+    }
+    .vsl-video {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #050505;
+    }
+    .vsl-red-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: rgba(0,0,0,.72);
+      z-index: 12;
+      overflow: hidden;
+    }
+    .vsl-red-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff1f2d, #c40018);
+      box-shadow: 0 0 18px rgba(255,31,45,.55);
+      transform-origin: left center;
+      transition: width .18s linear;
+    }
+    .vsl-red-bar::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+      opacity: .5;
+    }
+    @media (max-width: 640px) {
+      .vsl-red-track { height: 6px; }
+      .vsl-video { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aura aura-one"></div>
+  <div class="aura aura-two"></div>
+
+  <main class="relative w-full max-w-7xl mx-auto px-5 md:px-10 py-6 md:py-10 min-h-screen border-x border-white/5">
+    <nav class="flex items-center justify-between mb-10 md:mb-16">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl glass flex items-center justify-center">
+          <iconify-icon icon="lucide:sparkles" class="text-[20px] text-[#D8B983]"></iconify-icon>
+        </div>
+        <div>
+          <p class="text-sm tracking-[.32em] uppercase text-white/70">Dra. Rosângela</p>
+          <p class="text-xs text-white/40">Avaliação Sorriso & Rosto</p>
+        </div>
+      </div>
+      <a id="topWhatsapp" href="#" class="hidden sm:inline-flex px-4 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition text-sm text-white/80">Falar com a clínica</a>
+    </nav>
+
+    <section class="grid lg:grid-cols-[.92fr_1.08fr] gap-8 lg:gap-12 items-start">
+      <aside class="lg:sticky lg:top-8">
+        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#D8B983]/25 bg-[#D8B983]/10 text-[#F7F0E6] text-xs font-semibold tracking-widest uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#D8B983]"></span>
+          Avaliação guiada
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black tracking-[-.06em] leading-[.96] text-transparent bg-clip-text bg-gradient-to-b from-white via-[#F7F0E6] to-white/45 mb-6">
+          Seu sorriso está à altura de quem você se tornou?
+        </h1>
+        <p class="text-base md:text-lg text-white/68 leading-relaxed max-w-xl mb-8">
+          Uma avaliação rápida para entender se cor, alinhamento, mordida e proporção estão valorizando sua imagem ou apagando sua expressão.
+        </p>
+        <div class="glass rounded-3xl p-5 md:p-6 max-w-xl">
+          <div class="hairline mb-5"></div>
+          <p class="text-sm text-white/68 leading-relaxed">
+            Responda com calma. No final, você vai entender se o seu sorriso pode estar influenciando sua confiança, sua imagem e a forma como você se reconhece.
+          </p>
+        </div>
+      </aside>
+
+      <section class="glass rounded-[2rem] p-5 md:p-8 relative overflow-hidden">
+        <div id="progressWrap" class="mb-8">
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <span id="progressLabel" class="text-xs font-bold tracking-[.22em] uppercase text-white/46">Pergunta 1 de 7</span>
+            <span class="text-xs text-[#D8B983]">2 minutos</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-[#D8B983] to-[#F7F0E6] transition-all duration-500" style="width: 14%"></div>
+          </div>
+        </div>
+
+        <div id="quizScreen" class="reveal">
+          <div class="flex items-start gap-4 mb-6">
+            <div id="questionIcon" class="w-12 h-12 rounded-2xl bg-[#D8B983]/10 border border-[#D8B983]/20 flex items-center justify-center shrink-0"></div>
+            <div>
+              <p id="questionKicker" class="text-xs font-bold tracking-[.28em] uppercase text-[#D8B983] mb-2">Autopercepção</p>
+              <h2 id="questionText" class="text-2xl md:text-4xl font-black tracking-[-.045em] leading-tight"></h2>
+            </div>
+          </div>
+
+          <div id="options" class="grid gap-3 md:gap-4 mb-6"></div>
+
+          <div id="explanationBox" class="hidden rounded-2xl border border-[#D8B983]/20 bg-[#D8B983]/10 p-4 md:p-5 mb-6 reveal">
+            <div class="flex gap-3">
+              <iconify-icon icon="lucide:lightbulb" class="text-[22px] text-[#D8B983] mt-1"></iconify-icon>
+              <p id="explanationText" class="text-sm md:text-base text-white/74 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <button id="nextBtn" disabled class="w-full rounded-2xl px-6 py-4 font-black btn-main disabled:opacity-35 disabled:cursor-not-allowed">
+            Continuar
+          </button>
+        </div>
+
+        <div id="resultScreen" class="hidden reveal">
+          <div class="mb-7">
+            <p class="text-xs font-bold tracking-[.28em] uppercase text-[#D8B983] mb-3">Resultado preliminar</p>
+            <h2 id="resultTitle" class="text-3xl md:text-5xl font-black tracking-[-.055em] leading-tight mb-5"></h2>
+            <p id="resultText" class="text-white/70 leading-relaxed text-base md:text-lg"></p>
+          </div>
+
+          <div class="rounded-[1.6rem] overflow-hidden border border-white/10 mb-7 vsl-player">
+            <video id="vslVideo" class="vsl-video hidden" controls playsinline preload="metadata"></video>
+            <div id="vslPlaceholder" class="aspect-video min-h-[260px] flex flex-col items-center justify-center text-center px-6">
+              <div class="w-16 h-16 rounded-full bg-[#D8B983]/15 border border-[#D8B983]/30 flex items-center justify-center mb-5">
+                <iconify-icon icon="lucide:play" class="text-[32px] text-[#D8B983]"></iconify-icon>
+              </div>
+              <p class="text-xs tracking-[.28em] uppercase text-white/45 mb-3">VSL</p>
+              <h3 class="text-2xl md:text-4xl font-black tracking-[-.045em] text-[#F7F0E6]">Seu sorriso está valorizando ou apagando sua imagem?</h3>
+              <p class="text-white/50 max-w-xl mt-4 text-sm md:text-base">Suba o vídeo em <strong>video/vsl.mp4</strong> ou altere a variável <strong>VSL_VIDEO_URL</strong> no código.</p>
+            </div>
+            <div class="vsl-red-track" aria-hidden="true">
+              <div id="vslProgressBar" class="vsl-red-bar"></div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-[1fr_auto] gap-4 items-center rounded-3xl bg-white/[.055] border border-white/10 p-5 md:p-6">
+            <div>
+              <h3 class="text-xl font-black tracking-[-.03em] mb-2">Quer entender seu caso com critério?</h3>
+              <p class="text-sm text-white/62 leading-relaxed">Fale com a equipe pelo WhatsApp e agende a Avaliação Sorriso & Rosto.</p>
+            </div>
+            <a id="whatsappBtn" href="#" target="_blank" rel="noopener" class="btn-main inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 font-black whitespace-nowrap">
+              <iconify-icon icon="logos:whatsapp-icon" class="text-[22px]"></iconify-icon>
+              Quero entender meu caso
+            </a>
+          </div>
+
+          <button id="restartBtn" class="mt-5 text-sm text-white/42 hover:text-white/70 underline underline-offset-4">Refazer avaliação</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "5545999791423";
+    const GENERIC_WHATSAPP_MESSAGE = "Olá, quero agendar uma Avaliação Sorriso & Rosto com a Dra. Rosângela.";
+
+    // Quando subir a pasta do vídeo no GitHub, deixe o arquivo como: video/vsl.mp4
+    // Ou troque abaixo para o caminho correto.
+    const VSL_VIDEO_URL = "video/vsl.mp4";
+    const VSL_PROGRESS_DURATION_SECONDS = 420;
+    const VSL_PROGRESS_EASING = 4.8;
+
+    let quizStarted = false;
+    let vslProgressTimer = null;
+
+    const questions = [
+      {
+        tag: "autopercepcao",
+        kicker: "Autopercepção",
+        icon: "lucide:camera",
+        text: "Quando você se vê em fotos ou vídeos, qual frase mais combina com você?",
+        explanation: "A forma como você se comporta em fotos costuma revelar mais do que parece. Muitas pessoas não percebem que já aprenderam a controlar o sorriso por insegurança.",
+        options: [
+          ["Gosto do meu sorriso e sorrio sem pensar muito.", 1, "imagem"],
+          ["Acho aceitável, mas sinto que poderia ficar melhor.", 2, "imagem"],
+          ["Costumo evitar sorrir muito aberto.", 4, "inseguranca"],
+          ["Tenho vontade de esconder a boca ou refazer a foto.", 5, "inseguranca"]
+        ]
+      },
+      {
+        tag: "dor_principal",
+        kicker: "Incômodo principal",
+        icon: "lucide:scan-face",
+        text: "O que mais te incomoda no seu sorriso hoje?",
+        explanation: "Nem todo incômodo nasce do mesmo lugar. Pode ser cor, alinhamento, mordida, proporção, gengiva ou a forma como o sorriso aparece no rosto.",
+        options: [
+          ["A cor dos dentes.", 2, "imagem"],
+          ["Dentes tortos ou desalinhados.", 4, "orto"],
+          ["Mordida, dentes para frente, espaços ou assimetria.", 5, "orto"],
+          ["Sinto que meu sorriso não combina com meu rosto.", 5, "identidade"],
+          ["Não sei explicar, só sinto que algo não está harmônico.", 4, "identidade"]
+        ]
+      },
+      {
+        tag: "identidade",
+        kicker: "Imagem e identidade",
+        icon: "lucide:sparkles",
+        text: "Você sente que seu sorriso está à altura da imagem que gostaria de transmitir?",
+        explanation: "O sorriso é uma das partes mais visíveis da sua identidade. Ele aparece quando você fala, trabalha, vende, conhece pessoas e se apresenta ao mundo.",
+        options: [
+          ["Sim, sinto que combina comigo.", 1, "identidade"],
+          ["Mais ou menos. Acho que poderia transmitir mais cuidado.", 3, "imagem"],
+          ["Sinto que minha aparência poderia passar mais confiança.", 4, "profissional"],
+          ["Sinto que meu sorriso não acompanha quem eu me tornei.", 5, "identidade"]
+        ]
+      },
+      {
+        tag: "impacto_social_profissional",
+        kicker: "Impacto real",
+        icon: "lucide:briefcase-business",
+        text: "Em quais situações você mais sente que seu sorriso pode te limitar?",
+        explanation: "Imagem não substitui competência, mas participa da primeira impressão. Para quem trabalha com pessoas, vendas, atendimento ou liderança, isso pode pesar mais do que parece.",
+        options: [
+          ["Fotos e vídeos.", 3, "imagem"],
+          ["Trabalho, reuniões, vendas ou atendimento.", 5, "profissional"],
+          ["Conhecer pessoas novas.", 4, "inseguranca"],
+          ["Eventos, encontros ou situações sociais.", 4, "inseguranca"],
+          ["Não sinto que limita.", 1, "imagem"]
+        ]
+      },
+      {
+        tag: "sinais_ortodonticos",
+        kicker: "Sinais no sorriso",
+        icon: "lucide:activity",
+        text: "Você percebe algum destes sinais no seu sorriso?",
+        explanation: "Dentes tortos, mordida desalinhada, gengiva aparente e dentes projetados podem mudar a forma como o sorriso ocupa o rosto. Por isso a avaliação precisa olhar o conjunto.",
+        options: [
+          ["Dentes tortos, apertados ou girados.", 5, "orto"],
+          ["Dentes para frente ou sorriso projetado.", 5, "orto"],
+          ["Minha mordida parece não encaixar bem.", 5, "orto"],
+          ["Aparece gengiva demais quando sorrio.", 4, "imagem"],
+          ["Não sei avaliar.", 3, "seguranca"]
+        ]
+      },
+      {
+        tag: "objecao_medo",
+        kicker: "Medo oculto",
+        icon: "lucide:shield-alert",
+        text: "Qual medo mais te impede de procurar tratamento?",
+        explanation: "O medo de ficar artificial ou escolher errado é legítimo. Na estética odontológica, planejamento importa porque o tratamento errado pode melhorar um detalhe e piorar a imagem como um todo.",
+        options: [
+          ["Ficar artificial.", 5, "seguranca"],
+          ["Sentir dor ou sensibilidade.", 3, "seguranca"],
+          ["Gastar e não gostar do resultado.", 4, "seguranca"],
+          ["Escolher o profissional errado.", 5, "seguranca"],
+          ["Piorar minha aparência.", 5, "seguranca"],
+          ["Nenhum medo específico.", 1, "imagem"]
+        ]
+      },
+      {
+        tag: "desejo_final",
+        kicker: "Desejo final",
+        icon: "lucide:heart",
+        text: "O que você mais gostaria de sentir depois de cuidar do seu sorriso?",
+        explanation: "O resultado mais importante nem sempre é ter dentes mais brancos. Muitas vezes é voltar a sorrir sem se controlar e sentir que sua imagem acompanha quem você se tornou.",
+        options: [
+          ["Mais segurança para sorrir.", 4, "inseguranca"],
+          ["Me sentir mais bonita(o) sem parecer artificial.", 4, "identidade"],
+          ["Transmitir mais confiança no trabalho.", 4, "profissional"],
+          ["Gostar mais de mim em fotos e vídeos.", 3, "imagem"],
+          ["Sentir que minha imagem combina melhor comigo.", 5, "identidade"],
+          ["Voltar a me reconhecer quando sorrio.", 5, "identidade"]
+        ]
+      }
+    ];
+
+    let current = 0;
+    let selected = null;
+    const answers = [];
+    const scores = { total: 0, orto: 0, identidade: 0, profissional: 0, seguranca: 0, imagem: 0, inseguranca: 0 };
+
+    const el = (id) => document.getElementById(id);
+    const questionText = el('questionText');
+    const questionKicker = el('questionKicker');
+    const questionIcon = el('questionIcon');
+    const optionsEl = el('options');
+    const explanationBox = el('explanationBox');
+    const explanationText = el('explanationText');
+    const nextBtn = el('nextBtn');
+    const progressLabel = el('progressLabel');
+    const progressBar = el('progressBar');
+
+    function renderQuestion() {
+      const q = questions[current];
+      selected = null;
+      questionText.textContent = q.text;
+      questionKicker.textContent = q.kicker;
+      questionIcon.innerHTML = `<iconify-icon icon="${q.icon}" class="text-[24px] text-[#D8B983]"></iconify-icon>`;
+      progressLabel.textContent = `Pergunta ${current + 1} de ${questions.length}`;
+      progressBar.style.width = `${((current + 1) / questions.length) * 100}%`;
+      explanationBox.classList.add('hidden');
+      nextBtn.disabled = true;
+      nextBtn.textContent = current === questions.length - 1 ? 'Ver meu resultado' : 'Continuar';
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-card text-left rounded-2xl p-4 md:p-5 text-white/82 font-semibold leading-snug';
+        button.innerHTML = `<span class="text-[#D8B983] mr-2">${String.fromCharCode(65 + index)})</span>${opt[0]}`;
+        button.onclick = () => chooseOption(index, button);
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function chooseOption(index, button) {
+      selected = index;
+      if (!quizStarted) {
+        quizStarted = true;
+        window.trackQuizEvent?.('quiz_started', { quiz_name: 'avaliacao_sorriso_rosto' });
+      }
+      optionsEl.querySelectorAll('.option-card').forEach(b => b.classList.remove('is-selected'));
+      button.classList.add('is-selected');
+      explanationText.textContent = questions[current].explanation;
+      explanationBox.classList.remove('hidden');
+      nextBtn.disabled = false;
+    }
+
+    function saveAnswer() {
+      const q = questions[current];
+      const opt = q.options[selected];
+      answers[current] = { question: q.text, answer: opt[0], tag: q.tag, score: opt[1], category: opt[2] };
+      window.trackQuizEvent?.('quiz_question_answered', {
+        quiz_name: 'avaliacao_sorriso_rosto',
+        question_number: current + 1,
+        question_tag: q.tag,
+        answer: opt[0],
+        category: opt[2],
+        score: opt[1]
+      });
+      rebuildScores();
+    }
+
+    function rebuildScores() {
+      Object.keys(scores).forEach(k => scores[k] = 0);
+      answers.forEach(a => {
+        if (!a) return;
+        scores.total += a.score;
+        if (scores[a.category] !== undefined) scores[a.category] += a.score;
+      });
+    }
+
+    function getResult() {
+      const top = Object.entries(scores).filter(([k]) => k !== 'total').sort((a,b) => b[1] - a[1])[0]?.[0];
+      if (top === 'orto') return {
+        title: 'Seu sorriso pode estar desalinhando mais do que seus dentes.',
+        text: 'Suas respostas indicam sinais ligados a alinhamento, mordida ou proporção. A VSL vai explicar por que o sorriso pode influenciar a estética do rosto e por que a avaliação vem antes de escolher qualquer tratamento.'
+      };
+      if (top === 'profissional') return {
+        title: 'Sua imagem pode estar comunicando menos confiança do que você construiu.',
+        text: 'Suas respostas mostram impacto em presença, trabalho ou primeira impressão. A VSL vai mostrar como o sorriso participa da percepção profissional sem substituir competência.'
+      };
+      if (top === 'seguranca') return {
+        title: 'Seu principal ponto parece ser segurança na escolha.',
+        text: 'Você tem receios legítimos sobre artificialidade, dor, gasto ou escolha errada. A VSL vai explicar por que planejamento e experiência reduzem riscos estéticos.'
+      };
+      return {
+        title: 'Seu sorriso talvez não esteja acompanhando quem você se tornou.',
+        text: 'Suas respostas indicam uma busca por naturalidade, imagem e identidade. A VSL vai explicar como a Avaliação Sorriso & Rosto conecta estética odontológica, rosto e essência.'
+      };
+    }
+
+    function getVslEasedProgress(realProgress) {
+      const p = Math.max(0, Math.min(1, realProgress || 0));
+      if (p >= 1) return 1;
+      return (1 - Math.exp(-VSL_PROGRESS_EASING * p)) / (1 - Math.exp(-VSL_PROGRESS_EASING));
+    }
+
+    function setVslProgress(realProgress) {
+      const bar = el('vslProgressBar');
+      if (!bar) return;
+      const eased = getVslEasedProgress(realProgress);
+      bar.style.width = `${Math.min(100, Math.max(0, eased * 100))}%`;
+    }
+
+    function startSimulatedVslProgress() {
+      clearInterval(vslProgressTimer);
+      const startedAt = Date.now();
+      setVslProgress(0);
+      vslProgressTimer = setInterval(() => {
+        const elapsed = (Date.now() - startedAt) / 1000;
+        const realProgress = Math.min(1, elapsed / VSL_PROGRESS_DURATION_SECONDS);
+        setVslProgress(realProgress);
+        if (realProgress >= 1) clearInterval(vslProgressTimer);
+      }, 180);
+    }
+
+    function setupVslProgress() {
+      clearInterval(vslProgressTimer);
+      const video = el('vslVideo');
+      const placeholder = el('vslPlaceholder');
+      setVslProgress(0);
+
+      if (VSL_VIDEO_URL && video) {
+        video.src = VSL_VIDEO_URL;
+        video.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+
+        const updateFromVideo = () => {
+          if (!video.duration || Number.isNaN(video.duration)) return;
+          setVslProgress(video.currentTime / video.duration);
+        };
+
+        video.addEventListener('loadedmetadata', updateFromVideo, { once: true });
+        video.addEventListener('timeupdate', updateFromVideo);
+        video.addEventListener('ended', () => setVslProgress(1));
+        video.addEventListener('error', () => {
+          video.classList.add('hidden');
+          if (placeholder) placeholder.classList.remove('hidden');
+          startSimulatedVslProgress();
+        }, { once: true });
+        video.addEventListener('play', () => {
+          window.trackQuizEvent?.('vsl_played', { quiz_name: 'avaliacao_sorriso_rosto' });
+        }, { once: true });
+        return;
+      }
+
+      if (placeholder) placeholder.classList.remove('hidden');
+      startSimulatedVslProgress();
+    }
+
+    function showResult() {
+      el('quizScreen').classList.add('hidden');
+      el('progressWrap').classList.add('hidden');
+      const result = getResult();
+      el('resultTitle').textContent = result.title;
+      el('resultText').textContent = result.text;
+      el('resultScreen').classList.remove('hidden');
+      localStorage.setItem('avaliacaoSorrisoRosto', JSON.stringify({ answers, scores, result }));
+
+      window.trackQuizEvent?.('quiz_completed', {
+        quiz_name: 'avaliacao_sorriso_rosto',
+        total_score: scores.total,
+        top_result: result.title
+      });
+      window.trackQuizEvent?.('vsl_displayed', {
+        quiz_name: 'avaliacao_sorriso_rosto',
+        total_score: scores.total,
+        top_result: result.title
+      });
+
+      setupVslProgress();
+
+      const dor = answers[1]?.answer || 'meu sorriso';
+      const desejo = answers[6]?.answer || 'entender meu caso';
+      const msg = `Olá, fiz a Avaliação Sorriso & Rosto. Meu principal incômodo é: ${dor}. O que eu mais quero é: ${desejo}. Gostaria de agendar uma avaliação com a Dra. Rosângela.`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      el('whatsappBtn').href = url;
+      el('topWhatsapp').href = url;
+    }
+
+    nextBtn.onclick = () => {
+      if (selected === null) return;
+      saveAnswer();
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    };
+
+    el('restartBtn').onclick = () => {
+      window.trackQuizEvent?.('quiz_restarted', { quiz_name: 'avaliacao_sorriso_rosto' });
+      clearInterval(vslProgressTimer);
+      setVslProgress(0);
+      current = 0;
+      answers.length = 0;
+      quizStarted = false;
+      rebuildScores();
+      el('resultScreen').classList.add('hidden');
+      el('progressWrap').classList.remove('hidden');
+      el('quizScreen').classList.remove('hidden');
+      renderQuestion();
+    };
+
+    function setGenericWhatsappLink() {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(GENERIC_WHATSAPP_MESSAGE)}`;
+      el('topWhatsapp').href = url;
+    }
+
+    el('whatsappBtn').addEventListener('click', () => {
+      window.trackQuizEvent?.('whatsapp_click', {
+        quiz_name: 'avaliacao_sorriso_rosto',
+        total_score: scores.total,
+        source: 'result_cta'
+      });
+      window.trackQuizLead?.({
+        quiz_name: 'avaliacao_sorriso_rosto',
+        total_score: scores.total,
+        source: 'whatsapp_after_vsl'
+      });
+    });
+
+    el('topWhatsapp').addEventListener('click', () => {
+      window.trackQuizEvent?.('whatsapp_click', {
+        quiz_name: 'avaliacao_sorriso_rosto',
+        source: 'top_nav'
+      });
+    });
+
+    setGenericWhatsappLink();
+    window.trackQuizEvent?.('quiz_page_view', { quiz_name: 'avaliacao_sorriso_rosto' });
+    renderQuestion();
+  </script>
+</body>
+</html>
