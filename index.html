@@ -24,6 +24,36 @@
       const validGA4 = cfg.GA4_MEASUREMENT_ID && !cfg.GA4_MEASUREMENT_ID.includes("REPLACE_WITH");
       window.dataLayer = window.dataLayer || [];
 
+      function captureAttribution() {
+        const keys = [
+          'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+          'campaign_id', 'campaign_name', 'adset_id', 'adset_name', 'ad_id', 'ad_name', 'fbclid'
+        ];
+        const params = new URLSearchParams(window.location.search);
+        const incoming = {};
+        keys.forEach((key) => {
+          const value = params.get(key);
+          if (value) incoming[key] = value;
+        });
+
+        let stored = {};
+        try { stored = JSON.parse(localStorage.getItem('rosangela_attribution') || '{}'); } catch (e) {}
+
+        const attribution = {
+          ...stored,
+          ...incoming,
+          landing_page: window.location.pathname,
+          first_seen_at: stored.first_seen_at || new Date().toISOString(),
+          last_seen_at: new Date().toISOString()
+        };
+
+        try { localStorage.setItem('rosangela_attribution', JSON.stringify(attribution)); } catch (e) {}
+        window.__ROSANGELA_ATTRIBUTION__ = attribution;
+        return attribution;
+      }
+
+      const attribution = captureAttribution();
+
       if (validMeta) {
         !function(f,b,e,v,n,t,s){
           if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -31,7 +61,7 @@
           t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
         }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', cfg.META_PIXEL_ID);
-        fbq('track', 'PageView');
+        fbq('track', 'PageView', attribution);
       }
 
       if (validGA4) {
@@ -41,19 +71,21 @@
         document.head.appendChild(s);
         window.gtag = function(){ dataLayer.push(arguments); };
         gtag('js', new Date());
-        gtag('config', cfg.GA4_MEASUREMENT_ID);
+        gtag('config', cfg.GA4_MEASUREMENT_ID, attribution);
       }
 
       window.trackQuizEvent = function(eventName, params = {}) {
-        window.dataLayer.push({ event: eventName, ...params });
-        if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, params);
-        if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
+        const payload = { ...(window.__ROSANGELA_ATTRIBUTION__ || {}), ...params };
+        window.dataLayer.push({ event: eventName, ...payload });
+        if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, payload);
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, payload);
       };
 
       window.trackQuizLead = function(params = {}) {
-        window.dataLayer.push({ event: 'lead', ...params });
-        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', params);
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', params);
+        const payload = { ...(window.__ROSANGELA_ATTRIBUTION__ || {}), ...params };
+        window.dataLayer.push({ event: 'lead', ...payload });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', payload);
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', payload);
       };
     })();
   </script>
@@ -459,6 +491,21 @@
     const progressLabel = el('progressLabel');
     const progressBar = el('progressBar');
 
+    function getAttribution() {
+      try { return window.__ROSANGELA_ATTRIBUTION__ || JSON.parse(localStorage.getItem('rosangela_attribution') || '{}'); }
+      catch (e) { return window.__ROSANGELA_ATTRIBUTION__ || {}; }
+    }
+
+    function formatAttributionForWhatsapp() {
+      const attribution = getAttribution();
+      const campaign = attribution.utm_source || attribution.campaign_id || '';
+      const ad = attribution.ad_id || '';
+      const parts = [];
+      if (campaign) parts.push(`Campanha: ${campaign}`);
+      if (ad) parts.push(`Anúncio: ${ad}`);
+      return parts.length ? `\n\nRastreamento: ${parts.join(' | ')}` : '';
+    }
+
     function renderQuestion() {
       const q = questions[current];
       selected = null;
@@ -654,10 +701,11 @@
       el('quizScreen').classList.add('hidden');
       el('progressWrap').classList.add('hidden');
       const result = getResult();
+      const attribution = getAttribution();
       el('resultTitle').textContent = result.title;
       el('resultText').textContent = result.text;
       el('resultScreen').classList.remove('hidden');
-      localStorage.setItem('avaliacaoSorrisoRosto', JSON.stringify({ answers, scores, result }));
+      localStorage.setItem('avaliacaoSorrisoRosto', JSON.stringify({ answers, scores, result, attribution }));
 
       window.trackQuizEvent?.('quiz_completed', {
         quiz_name: 'avaliacao_sorriso_rosto',
@@ -674,7 +722,7 @@
 
       const dor = answers[1]?.answer || 'meu sorriso';
       const desejo = answers[6]?.answer || 'entender meu caso';
-      const msg = `Olá, fiz a Avaliação Sorriso & Rosto. Meu principal incômodo é: ${dor}. O que eu mais quero é: ${desejo}. Gostaria de agendar uma avaliação com a Dra. Rosângela.`;
+      const msg = `Olá, fiz a Avaliação Sorriso & Rosto. Meu principal incômodo é: ${dor}. O que eu mais quero é: ${desejo}. Gostaria de agendar uma avaliação com a Dra. Rosângela.${formatAttributionForWhatsapp()}`;
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       el('whatsappBtn').href = url;
       el('topWhatsapp').href = url;
@@ -719,7 +767,8 @@
     });
 
     function setGenericWhatsappLink() {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(GENERIC_WHATSAPP_MESSAGE)}`;
+      const msg = `${GENERIC_WHATSAPP_MESSAGE}${formatAttributionForWhatsapp()}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       el('topWhatsapp').href = url;
     }
 
